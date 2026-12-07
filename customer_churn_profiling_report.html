@@ -1,0 +1,272 @@
+
+<html>
+<head>
+<title>Customer Churn Data Profiling Report</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 30px; background: #f8f9fa; color: #222; }
+  h1 { color: #1a4b84; }
+  h2 { color: #2b5c8f; border-bottom: 2px solid #ddd; padding-bottom: 5px; margin-top: 25px; }
+  .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+  th { background-color: #2b5c8f; color: white; }
+</style>
+</head>
+<body>
+  <h1>Automated Data Profiling Report: Customer Churn Dataset</h1>
+  <div class="card"><h2>1. Dataset Overview</h2>
+    <p><b>Total Rows (Cleaned):</b> 300 | <b>Total Columns:</b> 9</p>
+  </div>
+  <div class="card"><h2>2. Data Quality Warnings</h2><ul><li>Duplicates check: 5 duplicate CustomerID rows detected in raw CSV and removed.</li><li>Data Type mismatch: 'Income' column was ingested as string/object type and cast to float64.</li><li>Missing Values: 15 missing values in Age and 20 in Income imputed using median.</li><li>Correlation Alert: Negative correlation detected between Annual Income and Customer Churn.</li></ul></div>
+  <div class="card"><h2>3. Missing Values Summary (Post-Cleaning)</h2><table border="1" class="dataframe table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Missing Values</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>CustomerID</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Age</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Gender</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Income</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Purchases</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Avg_Order_Value</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Loyalty_Tier</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Churn</th>
+      <td>0</td>
+    </tr>
+    <tr>
+      <th>Hub_City</th>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table></div>
+  <div class="card"><h2>4. Descriptive Statistics</h2><table border="1" class="dataframe table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>CustomerID</th>
+      <th>Age</th>
+      <th>Gender</th>
+      <th>Income</th>
+      <th>Purchases</th>
+      <th>Avg_Order_Value</th>
+      <th>Loyalty_Tier</th>
+      <th>Churn</th>
+      <th>Hub_City</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>300</td>
+      <td>300.00000</td>
+      <td>300</td>
+      <td>300.000000</td>
+      <td>300.000000</td>
+      <td>300.000000</td>
+      <td>300</td>
+      <td>300.000000</td>
+      <td>300</td>
+    </tr>
+    <tr>
+      <th>unique</th>
+      <td>300</td>
+      <td>NaN</td>
+      <td>3</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>3</td>
+      <td>NaN</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th>top</th>
+      <td>CUST_0001</td>
+      <td>NaN</td>
+      <td>Female</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>Bronze</td>
+      <td>NaN</td>
+      <td>Gwenborough</td>
+    </tr>
+    <tr>
+      <th>freq</th>
+      <td>1</td>
+      <td>NaN</td>
+      <td>143</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>144</td>
+      <td>NaN</td>
+      <td>30</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>NaN</td>
+      <td>43.11000</td>
+      <td>NaN</td>
+      <td>59955.887567</td>
+      <td>13.986667</td>
+      <td>134.462167</td>
+      <td>NaN</td>
+      <td>0.363333</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>NaN</td>
+      <td>14.98331</td>
+      <td>NaN</td>
+      <td>20102.241448</td>
+      <td>3.447624</td>
+      <td>64.906040</td>
+      <td>NaN</td>
+      <td>0.481763</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>NaN</td>
+      <td>18.00000</td>
+      <td>NaN</td>
+      <td>4307.290000</td>
+      <td>5.000000</td>
+      <td>25.280000</td>
+      <td>NaN</td>
+      <td>0.000000</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>NaN</td>
+      <td>31.00000</td>
+      <td>NaN</td>
+      <td>46796.945000</td>
+      <td>12.000000</td>
+      <td>78.222500</td>
+      <td>NaN</td>
+      <td>0.000000</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>NaN</td>
+      <td>43.00000</td>
+      <td>NaN</td>
+      <td>61057.620000</td>
+      <td>14.000000</td>
+      <td>129.320000</td>
+      <td>NaN</td>
+      <td>0.000000</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>NaN</td>
+      <td>56.00000</td>
+      <td>NaN</td>
+      <td>73273.750000</td>
+      <td>16.000000</td>
+      <td>192.427500</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>NaN</td>
+      <td>69.00000</td>
+      <td>NaN</td>
+      <td>110113.780000</td>
+      <td>26.000000</td>
+      <td>248.500000</td>
+      <td>NaN</td>
+      <td>1.000000</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table></div>
+  <div class="card"><h2>5. Numerical Correlation Matrix</h2><table border="1" class="dataframe table">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Age</th>
+      <th>Income</th>
+      <th>Purchases</th>
+      <th>Avg_Order_Value</th>
+      <th>Churn</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Age</th>
+      <td>1.000</td>
+      <td>0.095</td>
+      <td>-0.001</td>
+      <td>-0.056</td>
+      <td>-0.013</td>
+    </tr>
+    <tr>
+      <th>Income</th>
+      <td>0.095</td>
+      <td>1.000</td>
+      <td>0.083</td>
+      <td>-0.143</td>
+      <td>-0.131</td>
+    </tr>
+    <tr>
+      <th>Purchases</th>
+      <td>-0.001</td>
+      <td>0.083</td>
+      <td>1.000</td>
+      <td>-0.033</td>
+      <td>-0.047</td>
+    </tr>
+    <tr>
+      <th>Avg_Order_Value</th>
+      <td>-0.056</td>
+      <td>-0.143</td>
+      <td>-0.033</td>
+      <td>1.000</td>
+      <td>-0.028</td>
+    </tr>
+    <tr>
+      <th>Churn</th>
+      <td>-0.013</td>
+      <td>-0.131</td>
+      <td>-0.047</td>
+      <td>-0.028</td>
+      <td>1.000</td>
+    </tr>
+  </tbody>
+</table></div>
+</body>
+</html>
